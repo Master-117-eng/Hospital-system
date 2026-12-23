@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Hospitali</title></head><body>
+<h1>Hospitali</h1>
+<input id=j placeholder=Jina>
+<select id=u><option>Homa</option><option>Malaria</option></select>
+<button onclick=a()>Sajili</button><br><br>
+<input id=t placeholder=Tafuta oninput=s()>
+<p id=o></p>
+<script>
+let w=["Neema-Homa","Juma-Malaria"];
+function s(){let t=document.getElementById("t").value.toLowerCase();document.getElementById("o").innerHTML=w.filter(x=>x.toLowerCase().includes(t)).join("<br>")}
+function a(){w.push(document.getElementById("j").value+"-"+document.getElementById("u").value);s()}
+s()
+</script></body></html>
