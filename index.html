@@ -1,13 +1,29 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Hospitali</title></head><body>
-<h1>Hospitali</h1>
-<input id=j placeholder=Jina>
-<select id=u><option>Homa</option><option>Malaria</option></select>
-<button onclick=a()>Sajili</button><br><br>
-<input id=t placeholder=Tafuta oninput=s()>
-<p id=o></p>
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>Hospitali Hedaru</title>
+<style>
+body{font-family:Arial;background:#eef4ff;padding:12px}
+h1{text-align:center;color:#0a6cff}
+.b{background:#fff;padding:12px;border-radius:12px}
+input,select,button{width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc}
+button{background:#0a6cff;color:#fff;border:0;font-weight:bold}
+table{width:100%;background:#fff;border-collapse:collapse;margin-top:10px}
+td,th{padding:8px;border:1px solid #ddd;text-align:left}
+th{background:#0a6cff;color:#fff}
+</style></head><body>
+<h1>🏥 Hospitali Hedaru</h1>
+<div class="b">
+<input id="j" placeholder="Jina la mgonjwa">
+<input id="u" type="number" placeholder="Umri">
+<select id="g"><option>Homa</option><option>Malaria</option><option>Kikohozi</option><option>Kuumwa na kichwa</option></select>
+<button onclick="a()">Sajili Mgonjwa</button>
+<input id="t" placeholder="Tafuta jina..." oninput="s()">
+</div>
+<table><tr><th>Jina</th><th>Umri</th><th>Ugonjwa</th></tr><tbody id="o"></tbody></table>
 <script>
-let w=["Neema-Homa","Juma-Malaria"];
-function s(){let t=document.getElementById("t").value.toLowerCase();document.getElementById("o").innerHTML=w.filter(x=>x.toLowerCase().includes(t)).join("<br>")}
-function a(){w.push(document.getElementById("j").value+"-"+document.getElementById("u").value);s()}
+let w=JSON.parse(localStorage.getItem("w")||'[{"n":"Neema","u":22,"g":"Homa"},{"n":"Juma","u":30,"g":"Malaria"}]');
+function s(){let t=document.getElementById("t").value.toLowerCase();document.getElementById("o").innerHTML=w.filter(x=>x.n.toLowerCase().includes(t)).map(x=>"<tr><td>"+x.n+"</td><td>"+x.u+"</td><td>"+x.g+"</td></tr>").join("")}
+function a(){if(!j.value)return;w.push({n:j.value,u:u.value,g:g.value});localStorage.setItem("w",JSON.stringify(w));j.value="";s()}
 s()
 </script></body></html>
